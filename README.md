@@ -66,4 +66,5 @@ Tudo isso está medido, com os números e com o que se provou errado, em
 ## Licença
 
 MIT, para o que é original aqui — veja [LICENSE](LICENSE). Não cobre, e este
-repositório não distribui, o jogo original nem nada derivado dele.
+repositório não distribui, o jogo original nem nada derivado dele: os avisos
+de terceiros estão em [NOTICE](NOTICE).

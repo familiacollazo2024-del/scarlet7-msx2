@@ -1,0 +1,17 @@
+Scarlet 7 MSX2 — avisos de terceiros
+
+This licence covers the code and the writing in this repository, which are
+original work. It does not cover, and this repository does not contain,
+Scarlet 7 - The Mightiest Women, which is COPYRIGHT 1986 BY TOSHIBA EMI &
+SOFT PRO, nor any of its code, data or artwork.
+
+O repositorio tambem nao distribui, e nunca deve distribuir:
+
+* a ROM original, a ROM convertida ou qualquer binario que as contenha;
+* a desmontagem do jogo (src/scarlet7.asm), que e obra derivada dela;
+* capturas de tela ou video do jogo rodando;
+* a arte da versao Sharp X1, lida pelas ferramentas em x1-ref/;
+* o pasmo, que e projeto de terceiros sob licenca propria.
+
+O .gitignore barra todos esses itens. As ferramentas aqui leem a sua propria
+copia em tempo de execucao: traga o seu dump.
