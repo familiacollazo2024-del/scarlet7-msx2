@@ -11,8 +11,19 @@ import os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROM = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "Scarlet 7.rom")
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "work", "scarlet7_msx2.rom")
-PASMO = os.path.join(ROOT, "pasmo-0.5.5", "pasmo.exe")
-ENV = dict(os.environ, PATH=r"C:\msys64\mingw64\bin;" + os.environ["PATH"])
+# pasmo is a separate project under its own licence and is not vendored here:
+# set PASMO, or put it on the PATH, or drop it in ./pasmo-0.5.5/.
+import shutil
+PASMO = (os.environ.get("PASMO")
+         or shutil.which("pasmo")
+         or next((p for p in (os.path.join(ROOT, "pasmo-0.5.5", n)
+                              for n in ("pasmo.exe", "pasmo")) if os.path.exists(p)), None))
+if not PASMO:
+    sys.exit("pasmo not found: install it (https://pasmo.speccy.org/), put it on\n"
+             "the PATH or in ./pasmo-0.5.5/, or point PASMO at the binary.")
+# the Windows build of pasmo needs libstdc++ from mingw64 beside it
+_MINGW = r"C:\msys64\mingw64\bin"
+ENV = dict(os.environ, PATH=(_MINGW + ";" if os.path.isdir(_MINGW) else "") + os.environ["PATH"])
 
 def asm(src, out):
     r = subprocess.run([PASMO, "--bin", os.path.basename(src), os.path.basename(out),
