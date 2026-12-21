@@ -1,0 +1,28 @@
+# ---- the game, and anything with the game inside it -------------------------
+# Scarlet 7 - The Mightiest Women is COPYRIGHT 1986 BY TOSHIBA EMI & SOFT PRO
+# (the string is in the ROM itself). Nothing here that carries its code, its
+# data or its picture may be committed. Bring your own dump.
+*.rom
+*.rom.bak
+build.bin
+src/
+
+# captures of the game running are the game too
+*.mp4
+*.avi
+*.gif
+*.png
+
+# ---- third-party ------------------------------------------------------------
+# pasmo is its own project, under its own licence: install it, do not vendor it
+pasmo-0.5.5/
+
+# the Sharp X1 tape and everything read out of it
+x1-ref/out/
+
+# ---- build output and scratch ----------------------------------------------
+work/
+*.bin
+*.sym
+__pycache__/
+*.pyc

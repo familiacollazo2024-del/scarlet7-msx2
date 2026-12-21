@@ -1,0 +1,81 @@
+; hints for tools/disasm.py  (addresses hex). comment text uses \n for new lines
+label 4000 ROM_HEADER
+comment 4000 ==========================================================\nCartridge header: "AB", INIT=#4020, no STATEMENT/DEVICE/TEXT.\n#401E holds "SP" (Soft Pro), used by INIT to find this cartridge's slot.\n==========================================================
+words 4002 400A
+label 401E ROM_SIGNATURE
+code 4020 INIT
+comment 4020 INIT: locate own slot, enable page 2 (#8000-#BFFF), then start the game.
+code 4026 FIND_OWN_SLOT
+comment 4026 Scan every (sub)slot with RDSLT for "A" at #4000 and "SP" at #401E;\nwhen found, ENASLT that slot on page 2 so the full 32 KB is visible.
+code 40A0 COLD_START
+label 40A6 NEW_GAME
+label 40B2 GAME_MENU
+label 40B8 START_STAGE
+label 40DC MAIN_LOOP
+comment 40DC Main game loop: game logic interleaved with IDLE_SLICE (timing + sprite flicker).\nLeaves to GAME_OVER when (#E106) - ships left - reaches 0.
+label 4134 GAME_OVER
+label 4182 TXT_SHIP_DESTROYED
+code 4126 IDLE_SLICE
+code 44E1 CLEAR_RAM
+code 4514 RESET_PLAYER
+code 4530 RESET_STAGE_VARS
+code 47C2 DELAY_HL
+code 47C8 CHECK_STOP_PAUSE
+comment 47C8 STOP key (SNSMAT row 7 bit 4) pauses the game.
+code 4849 RANDOM
+comment 4849 16-bit pseudo random generator, seed in (#E022). Returns A = high byte.
+label 487C HISCORE_DEFAULTS
+code 49B0 STAGE_SETUP
+comment 49B0 Calls the per-stage setup routine for stage (#E26A) via STAGE_SETUP_TABLE.
+label 49CC STAGE_SETUP_TABLE
+code 4BE6 LOAD_FONT
+comment 4BE6 SCREEN 2: copy font patterns (#A080) and colours (#A870) to the three VRAM banks.
+code 4C51 READ_STICK
+comment 4C51 Direction from cursor keys, then joystick 1, then joystick 2 (GTSTCK).
+code 4C63 READ_TRIGGERS
+comment 4C63 Returns bit 0 = trigger A (space/joy), bit 1 = trigger B.
+code 4C71 READ_TRIG_A
+code 4C91 READ_TRIG_B
+code 4CAB HIDE_SPRITES
+comment 4CAB Sprite attribute table at #1C00: put all 32 sprites at Y=#C8 (off screen).
+code 4CF7 INIT_VDP
+comment 4CF7 Program VDP registers 0-7 from VDP_REGS (SCREEN 2, 16x16 sprites).\nVRAM: patterns #0000, names #3800, colours #2000, sprite attrs #1C00, sprite pats #1800.
+code 4D0E CLEAR_SCREEN
+label 4EE5 VDP_REGS
+code 5274 GAME_TICK
+code 525D XY_TO_VRAM_NAME
+comment 525D HL = (Y,X) pixel position -> HL = name table address (#3800 + Y/8*32 + X/8).
+code 54A5 SPRITE_FLICKER
+comment 54A5 If the VDP reports a 5th sprite on a line (status bit 6), rotate sprite priorities.
+code 54EE UPDATE_OBJECTS
+comment 54EE Object list at #E14A (10-byte slots, #FF ends). Dispatch by type via OBJ_HANDLERS.
+label 550F OBJ_HANDLERS
+label 55CA SCRIPT_NEXT
+comment 55CA Stage script interpreter: command byte at (#E26C), #FF ends, jumps via SCRIPT_CMDS.
+words 562F 5663
+label 562F SCRIPT_CMDS
+code 5D9C FIND_FREE_OBJECT
+comment 5D9C Returns HL = first free (0) slot in the object list, carry set if found.
+code 5DC6 SPRITE_ATTR_ADDR
+comment 5DC6 HL = #1C00 + 4*A (sprite attribute entry A).
+code 5DD0 SPRITE_PAT_ADDR
+comment 5DD0 HL = #1800 + 32*A (16x16 sprite pattern A).
+code 7840 ADD_SCORE
+comment 7840 Add BC points to the score (#E280); doubled from stage 3 on (#E101 >= 3).
+code 7D17 PSG_WRITE_LIST
+comment 7D17 Write (register,value) pairs from HL to the PSG until a 0 register byte.
+code 7D81 START_MUSIC
+code 7DC5 KEYI_HANDLER
+comment 7DC5 ==========================================================\nInterrupt hook (H.KEYI) - music driver, 3 PSG channels, data at MUSIC_DATA.\n==========================================================
+code 7F58
+code 7F63 INSTALL_MUSIC_HOOK
+comment 7F63 Patch H.KEYI with "jp KEYI_HANDLER" and reset the 3 channel states at #E3CA.
+label 7FC7 NOTE_PERIODS
+label 8007 MUSIC_DATA
+code 8791 PRINT_MESSAGE
+comment 8791 Show status message number A (COOLER ON, WARNING, DAMAGE...) via MESSAGE_TABLE.
+label 879E MESSAGE_TABLE
+code 8CF2 CHARACTER_EDITOR
+code 9744 TITLE_SCREEN
+label A080 FONT_PATTERNS
+label A870 FONT_COLOURS
