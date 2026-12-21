@@ -49,8 +49,7 @@ python gfx/patch.py "work/scarlet7_msx2.rom" saida.rom
 | `tools/bios_calls.py` | regenera `bios_calls.txt` a partir dessa desmontagem |
 | `gfx/` | os quatro inimigos redesenhados e o patch binário que os instala |
 | `x1-ref/` | lê a fita da versão Sharp X1, usada só como referência de arte |
-| `MSX2_SMOOTH_HSCROLL.md` | **o documento**: a geometria, as medições, os erros |
-| `hscroll.asm` | implementação de referência do scroll, genérica |
+| `SCROLL.md` | **o documento**: a geometria, as medições, os erros |
 
 ## Como ele funciona, em cinco linhas
 
@@ -62,7 +61,7 @@ interpola entre eles com um laço PI, travando a velocidade num número inteiro
 de pixels por quadro sempre que ela já estiver perto de um.
 
 Tudo isso está medido, com os números e com o que se provou errado, em
-[`MSX2_SMOOTH_HSCROLL.md`](MSX2_SMOOTH_HSCROLL.md).
+[`SCROLL.md`](SCROLL.md).
 
 ## Licença
 

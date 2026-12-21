@@ -14,6 +14,12 @@ src/
 *.png
 
 # ---- third-party ------------------------------------------------------------
+# a generic MSX2 scroll note and its companion listing, written by someone else
+# ("extracted from a working SNES-to-MSX2 conversion"). The technique is an
+# idea and the engine here is our own code, but their text is theirs.
+hscroll.asm
+MSX2_SMOOTH_HSCROLL.md
+
 # pasmo is its own project, under its own licence: install it, do not vendor it
 pasmo-0.5.5/
 
