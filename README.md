@@ -20,7 +20,8 @@ escrito do zero.
 
 ## Construir
 
-Precisa de Python 3 e do [pasmo](https://pasmo.speccy.org/) no `PATH`.
+Precisa de Python 3 e do [pasmo](https://pasmo.speccy.org/). O build procura
+o pasmo na variavel `PASMO`, no `PATH` e em `./pasmo-0.5.5/`, nessa ordem.
 
 ```
 cp "a sua copia.rom" "Scarlet 7.rom"
